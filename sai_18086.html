@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newton Forward and Backward Methods</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica', sans-serif;
+      background-color: #f1f1f1;
+      color: #333;
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+    }
+
+    header {
+      text-align: center;
+      background-color: #2196F3;
+      color: white;
+      padding: 40px 0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #e1f5fe;
+      margin-bottom: 20px;
+    }
+
+    .author-info {
+      font-size: 1rem;
+      margin-top: 15px;
+      color: #b3e5fc;
+    }
+
+    .scrolling-container {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: white;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+    }
+
+    .scrolling-item {
+      margin-bottom: 30px;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      transform: scale(0.8);
+      animation: fadeInUp 1s forwards;
+    }
+
+    .scrolling-item:nth-child(1) {
+      animation-delay: 0.3s;
+    }
+
+    .scrolling-item:nth-child(2) {
+      animation-delay: 0.6s;
+    }
+
+    .scrolling-item:nth-child(3) {
+      animation-delay: 0.9s;
+    }
+
+    .scrolling-item:nth-child(4) {
+      animation-delay: 1.2s;
+    }
+
+    .scrolling-item:nth-child(5) {
+      animation-delay: 1.5s;
+    }
+
+    .scrolling-item:nth-child(6) {
+      animation-delay: 1.8s;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    h2 {
+      color: #2196F3;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #616161;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px 0;
+      background-color: #263238;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: #2196F3;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .quote {
+      background-color: #e1f5fe;
+      border-left: 5px solid #2196F3;
+      padding: 15px;
+      font-style: italic;
+      margin: 20px 0;
+    }
+
+    .scrolling-container ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .scrolling-container li {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Understanding Newton's Forward and Backward Methods</h1>
+    <p class="subtitle">Explore the Newton Forward and Backward Methods for numerical interpolation and their applications in computer mathematics.</p>
+    <p class="author-info"><strong>Presented by: saiprasad lawangare</strong> | <strong>Roll No: 18086</strong></p>
+  </header>
+
+  <section class="scrolling-container">
+    <div class="scrolling-item">
+      <h2>1. Introduction to Newton's Forward and Backward Methods</h2>
+      <p>Newton’s Forward and Backward Methods are used for numerical interpolation, particularly for finding an approximate value of a function for a given point based on known values. These methods are widely used in data analysis, engineering, and computer science for solving problems that involve polynomial functions.</p>
+      <div class="quote">"Newton’s Forward and Backward Methods provide a framework for efficient interpolation in numerical analysis." - Numerical Methods Handbook</div>
+    </div>
+
+    <div class="scrolling-item">
+      <h2>2. Newton's Forward Method</h2>
+      <p>The Newton Forward Method is used when the value to be estimated lies at the beginning of the data table. It is particularly useful when the data points are evenly spaced. The method uses a forward difference table and is based on the idea of constructing a polynomial in terms of the first differences.</p>
+      <p><strong>Formula:</strong> 
+        <code>P(x) = f(x0) + (x - x0) * Δf(x0) + (x - x0)(x - x1) * Δ²f(x0) / 2! + ...</code>
+      </p>
+      <div class="quote">"The Forward Method works best when the required point is closer to the first data point." - Applied Mathematics</div>
+    </div>
+
+    <div class="scrolling-item">
+      <h2>3. Newton's Backward Method</h2>
+      <p>Newton's Backward Method is used when the value to be estimated lies near the end of the data table. This method works similarly to the Forward Method, but it uses a backward difference table. It is ideal for data points that are evenly spaced but the target point is closer to the last known value.</p>
+      <p><strong>Formula:</strong> 
+        <code>P(x) = f(xn) + (x - xn) * Δf(xn) + (x - xn)(x - xn-1) * Δ²f(xn) / 2! + ...</code>
+      </p>
+    </div>
+
+    <div class="scrolling-item">
+      <h2>4. Practical Example of Newton’s Forward and Backward Methods</h2>
+      <p>Let’s consider a table of values for a function and estimate the value of the function at a point not given in the table. Using both the Forward and Backward Methods, we can generate an interpolation polynomial and calculate the value for the desired point.</p>
+      <p>For example, if we have a table of values for sin(x) at specific points, we can use these methods to interpolate values for sin(x) at points in between.</p>
+      <div class="quote">"Interpolation techniques, such as Newton’s Forward and Backward Methods, allow us to estimate values in between known data points with high accuracy." - Interpolation Theory</div>
+    </div>
+
+    <div class="scrolling-item">
+      <h2>5. Common Errors When Using Newton’s Methods</h2>
+      <p>While Newton’s Forward and Backward Methods are powerful tools for interpolation, there are some common errors users may encounter:</p>
+      <ul>
+        <li><strong>Inaccurate Initial Values:</strong> If the initial values chosen for the interpolation are far from the true value, the methods may not converge quickly or may lead to inaccurate results.</li>
+        <li><strong>Limited Data Points:</strong> The accuracy of the interpolation decreases with fewer data points. It's essential to have a sufficient number of data points for accurate results.</li>
+        <li><strong>Rounding Errors:</strong> As with many numerical methods, rounding errors can accumulate, leading to small inaccuracies in the final result.</li>
+      </ul>
+      <div class="quote">"Always check your data and initial values before applying Newton's Methods to avoid common errors." - Numerical Analysis Guide</div>
+    </div>
+
+    <div class="scrolling-item">
+      <h2>6. Real-World Application: Predicting Temperature Changes</h2>
+      <p>Newton's Forward and Backward Methods can be used in real-world scenarios like weather forecasting. For example, if we have a set of temperature readings at different times, we can use Newton’s Methods to predict future temperatures at intermediate times where readings were not taken.</p>
+      <p>By interpolating the data using these methods, meteorologists can obtain approximate values for temperatures at specific times and make more accurate weather predictions.</p>
+    </div>
